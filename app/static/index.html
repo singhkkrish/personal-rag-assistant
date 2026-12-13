@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal RAG Assistant</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="loginForm">
+    <h1>📚 Personal RAG Assistant</h1>
+    <p>Enter your app password to continue.</p>
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="primary">Unlock</button>
+    <p id="loginError" class="error"></p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside id="sidebar">
+    <div class="brand">📚 <strong>RAG Assistant</strong></div>
+    <button id="newChat" class="primary">+ New chat</button>
+
+    <section>
+      <h2>Documents</h2>
+      <label id="drop" class="drop">
+        <input id="file" type="file" multiple hidden accept=".pdf,.docx,.txt,.md,.csv,.json,.py,.js,.ts,.java,.c,.cpp,.sql,.html,.css">
+        <span><b>Upload files</b> or drop them here</span>
+        <small id="limits">PDF, DOCX, TXT, MD, CSV, code</small>
+      </label>
+      <button id="noteBtn" class="link">+ Paste a note</button>
+      <ul id="docs" class="list"></ul>
+      <small class="hint">Tick documents to search only those. None ticked searches all.</small>
+    </section>
+
+    <section>
+      <h2>Chats</h2>
+      <ul id="chats" class="list"></ul>
+    </section>
+
+    <footer>
+      <small id="stats"></small>
+      <div>
+        <button id="theme" class="link">Theme</button>
+        <button id="logout" class="link">Log out</button>
+      </div>
+    </footer>
+  </aside>
+  <div id="scrim"></div>
+
+  <main>
+    <header>
+      <button id="menu" class="link" aria-label="Menu">☰</button>
+      <span id="scope">Searching all documents</span>
+      <a id="export" class="link" hidden>Export chat</a>
+    </header>
+    <div id="warning" class="warning" hidden></div>
+    <div id="messages"></div>
+    <form id="composer">
+      <textarea id="input" rows="1" maxlength="4000" placeholder="Ask anything about your documents…"></textarea>
+      <button id="send" class="primary">Send</button>
+    </form>
+  </main>
+</div>
+
+<dialog id="noteDialog">
+  <form method="dialog">
+    <h3>Paste a note</h3>
+    <input id="noteTitle" placeholder="Title" maxlength="80">
+    <textarea id="noteText" rows="10" placeholder="Text to remember…"></textarea>
+    <div class="row">
+      <button value="cancel">Cancel</button>
+      <button value="save" class="primary">Save note</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="sourceDialog">
+  <form method="dialog">
+    <h3 id="sourceTitle"></h3>
+    <pre id="sourceText"></pre>
+    <div class="row"><button class="primary">Close</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
